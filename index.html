@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Ice Watch AR</title>
+
+  <!-- A-Frame & AR.js -->
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+
+  <style>
+    body { margin: 0; overflow: hidden; }
+    #control {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 15px 25px;
+      font-size: 18px;
+      background: black;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      z-index: 10;
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="control">PLAY</div>
+
+<a-scene embedded arjs>
+  <a-marker preset="hiro">
+
+    <a-image id="s1" src="eliasson.png" visible="false" position="0 0 0"></a-image>
+    <a-image id="s2" src="icewatch.png" visible="false" position="0 0 0"></a-image>
+    <a-image id="s3" src="greenland.png" visible="false" position="0 0 0"></a-image>
+    <a-image id="s4" src="glacier.png" visible="false" position="0 0 0"></a-image>
+    <a-image id="s5" src="cities.png" visible="false" position="0 0 0"></a-image>
+
+  </a-marker>
+  <a-entity camera></a-entity>
+</a-scene>
+
+<script>
+  let step = 0;
+  const elements = [
+    null,
+    document.getElementById("s1"),
+    document.getElementById("s2"),
+    document.getElementById("s3"),
+    document.getElementById("s4"),
+    document.getElementById("s5")
+  ];
+
+  document.getElementById("control").onclick = () => {
+    if (step > 0) elements[step].setAttribute("visible", "false");
+    step++;
+    if (step < elements.length) {
+      elements[step].setAttribute("visible", "true");
+      document.getElementById("control").innerText = step === 1 ? "NEXT" : "NEXT";
+    }
+  };
+</script>
+
+</body>
+</html>
